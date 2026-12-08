@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ATOMIKA — Atom Rush</title>
+<style>
+:root{--bg:#071126;--panel:#101f3d;--panel2:#14294d;--cyan:#53e5ff;--violet:#a78bfa;--green:#63e6a5;--yellow:#ffd166;--red:#ff7185;--text:#edf5ff;--muted:#9eb2d2}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 15% 10%,#19376a 0,transparent 32%),radial-gradient(circle at 90% 85%,#34215f 0,transparent 30%),var(--bg);color:var(--text);font-family:Inter,Segoe UI,Arial,sans-serif;min-height:100vh}
+.wrap{max-width:1050px;margin:auto;padding:24px 16px 50px}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.brand{font-weight:900;letter-spacing:2px;color:var(--cyan);font-size:14px}.pill{border:1px solid #35517c;border-radius:30px;padding:8px 13px;color:var(--muted);font-size:13px}
+h1{font-size:clamp(32px,6vw,58px);line-height:1;margin:22px 0 10px;letter-spacing:-2px}.gradient{background:linear-gradient(90deg,var(--cyan),var(--violet));-webkit-background-clip:text;color:transparent}.intro{color:var(--muted);max-width:650px;line-height:1.6;margin:0 0 22px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:20px 0}.stat,.card{background:linear-gradient(145deg,#122547ee,#0c1933ee);border:1px solid #29436d;border-radius:18px;padding:16px;box-shadow:0 12px 35px #0003}.stat small{color:var(--muted);display:block}.stat strong{font-size:25px;display:block;margin-top:5px}
+.game{display:grid;grid-template-columns:1.1fr .9fr;gap:16px}.card h2{margin:0 0 8px;font-size:19px}.sub{color:var(--muted);font-size:13px;line-height:1.5}.progress{height:8px;background:#263957;border-radius:20px;overflow:hidden;margin:15px 0}.bar{height:100%;width:0;background:linear-gradient(90deg,var(--cyan),var(--violet));transition:width .3s}
+.challenge{min-height:245px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:16px}.orb{width:140px;height:140px;border-radius:50%;position:relative;margin:8px auto 18px;background:radial-gradient(circle,#6c82b5 0 8%,#1a3159 9% 36%,transparent 37%);border:1px solid #5273a8;box-shadow:0 0 35px #53e5ff35,inset 0 0 22px #53e5ff25}
+.orb:before,.orb:after{content:"";position:absolute;inset:17px;border:1px solid #53e5ff99;border-radius:50%;transform:rotate(55deg) scaleX(.45)}.orb:after{transform:rotate(-55deg) scaleX(.45)}
+.nucleus{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;gap:3px;flex-wrap:wrap;justify-content:center;width:45px}
+.particle{width:10px;height:10px;border-radius:50%;background:var(--red);box-shadow:0 0 7px currentColor}.particle.n{background:var(--yellow)}
+.question{font-size:22px;font-weight:800;margin:8px 0}.answers{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+button{font:inherit;cursor:pointer;border:1px solid #35517c;border-radius:12px;background:#182d50;color:var(--text);padding:13px 12px;transition:.18s}
+button:hover{transform:translateY(-2px);border-color:var(--cyan);background:#203b67}button:disabled{opacity:.55;cursor:default;transform:none}
+.answer{font-weight:700}.answer.correct{border-color:var(--green);background:#123d39}.answer.wrong{border-color:var(--red);background:#472336}
+.controls{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}.primary{background:linear-gradient(90deg,#087eaa,#6448b8);border:0;font-weight:800}.secondary{background:transparent}
+.feedback{min-height:48px;margin-top:14px;padding:12px;border-radius:12px;background:#0a1730;color:var(--muted);line-height:1.5;font-size:14px}.feedback.good{color:var(--green)}.feedback.bad{color:#ff9baa}
+.side-row{display:flex;justify-content:space-between;padding:11px 0;border-bottom:1px solid #263957;color:var(--muted)}.side-row b{color:var(--text)}.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin-top:12px}.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px}
+.hidden{display:none!important}.finish{text-align:center;padding:30px 15px}.finish .score{font-size:54px;font-weight:900;color:var(--cyan)}.hint{font-size:13px;color:var(--muted);line-height:1.6;margin-top:15px}
+@media(max-width:760px){.game{grid-template-columns:1fr}.stats{gap:8px}.stat{padding:12px}.stat strong{font-size:21px}.answers{grid-template-columns:1fr 1fr}}
+@media(max-width:390px){.answers{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+ <div class="top"><div class="brand">✦ ATOMIKA / ARCADE LAB</div><div class="pill">KIMIA SMA • STRUKTUR ATOM</div></div>
+ <h1>ATOM <span class="gradient">RUSH</span></h1>
+ <p class="intro">Misi kamu: pecahkan kode atom, kenali unsur, dan stabilkan laboratorium. Jawab dengan tepat untuk membangun streak dan meraih gelar <b>Master Atom</b>.</p>
+ <div class="stats">
+  <div class="stat"><small>SKOR</small><strong id="score">0</strong></div>
+  <div class="stat"><small>STREAK</small><strong id="streak">0 🔥</strong></div>
+  <div class="stat"><small>MISI</small><strong id="round">1 / 8</strong></div>
+ </div>
+ <div class="game" id="gameArea">
+  <section class="card">
+   <div class="top"><h2 id="missionTitle">Misi 01 — Identifikasi Unsur</h2><span class="pill" id="level">LEVEL 1</span></div>
+   <div class="progress"><div class="bar" id="bar"></div></div>
+   <div class="challenge">
+    <div class="orb"><div class="nucleus" id="nucleus"></div></div>
+    <div class="sub" id="data">Nomor atom: 6 • Neutron: 6 • Elektron: 6</div>
+    <div class="question" id="question">Unsur apakah ini?</div>
+   </div>
+   <div class="answers" id="answers"></div>
+   <div class="feedback" id="feedback">Pilih jawaban yang paling tepat untuk melanjutkan misi.</div>
+   <div class="controls"><button class="primary" id="next" disabled>Lanjutkan misi →</button><button class="secondary" id="hint">Petunjuk</button></div>
+  </section>
+  <aside class="card">
+   <h2>Panel Laboratorium</h2><p class="sub">Gunakan informasi partikel untuk membaca identitas atom.</p>
+   <div class="side-row"><span>Proton (p⁺)</span><b id="pval">6</b></div>
+   <div class="side-row"><span>Neutron (n⁰)</span><b id="nval">6</b></div>
+   <div class="side-row"><span>Elektron (e⁻)</span><b id="eval">6</b></div>
+   <div class="side-row"><span>Muatan</span><b id="charge">Netral</b></div>
+   <div class="legend"><span><i class="dot" style="background:var(--red)"></i>Proton</span><span><i class="dot" style="background:var(--yellow)"></i>Neutron</span></div>
+   <div class="hint">💡 Ingat: nomor atom = jumlah proton. Atom netral memiliki jumlah proton dan elektron yang sama. Nomor massa = proton + neutron.</div>
+  </aside>
+ </div>
+ <section class="card finish hidden" id="finish">
+  <div class="brand">MISI SELESAI</div><h2>Laboratorium berhasil distabilkan!</h2><div class="score" id="finalScore">0</div><p id="rank">Gelar: Penjelajah Atom</p><p class="sub" id="summary"></p><button class="primary" onclick="restart()">Main lagi ↻</button>
+ </section>
+</div>
+<script>
+const missions=[
+ {p:1,n:0,e:1,q:"Unsur apakah ini?",opts:["Hidrogen","Helium","Litium","Karbon"],a:"Hidrogen",why:"Nomor atom 1 berarti memiliki 1 proton. Dengan 1 elektron, atom bersifat netral.",hint:"Nomor atomnya 1."},
+ {p:2,n:2,e:2,q:"Apa nama unsur dengan 2 proton?",opts:["Hidrogen","Helium","Berilium","Oksigen"],a:"Helium",why:"Jumlah proton menentukan unsur. Nomor atom 2 adalah helium.",hint:"Unsur ini sering digunakan pada balon."},
+ {p:6,n:6,e:6,q:"Berapakah nomor massa atom ini?",opts:["6","12","18","0"],a:"12",why:"Nomor massa = proton + neutron = 6 + 6 = 12.",hint:"Jumlahkan proton dan neutron."},
+ {p:8,n:8,e:10,q:"Atom/ion ini memiliki muatan apa?",opts:["+2","−2","Netral","+1"],a:"−2",why:"Muatan = proton − elektron = 8 − 10 = −2.",hint:"Elektron lebih banyak 2 daripada proton."},
+ {p:11,n:12,e:10,q:"Ion apakah yang terbentuk?",opts:["Na⁺","Na⁻","Mg²⁺","Ne"],a:"Na⁺",why:"11 proton adalah natrium. Karena elektronnya 10, muatannya +1.",hint:"Nomor atom 11 adalah natrium."},
+ {p:12,n:12,e:12,q:"Unsur ini memiliki konfigurasi elektron kulit ...",opts:["2, 8, 2","2, 6","2, 8, 1","2, 8"],a:"2, 8, 2",why:"Magnesium memiliki 12 elektron: susunan kulit sederhananya 2, 8, 2.",hint:"Ada 12 elektron. Isi kulit pertama 2, kulit kedua 8."},
+ {p:17,n:18,e:18,q:"Apa nama ion dengan 17 proton dan 18 elektron?",opts:["Klorida (Cl⁻)","Klorin netral","Argon","Sulfida"],a:"Klorida (Cl⁻)",why:"17 proton menunjukkan klorin. Satu elektron ekstra membuat ion bermuatan −1.",hint:"Nomor atom 17 adalah klorin; elektron ekstra menghasilkan muatan negatif."},
+ {p:13,n:14,e:10,q:"Tentukan lambang ion dan muatannya!",opts:["Al³⁺","Al³⁻","Si⁴⁺","Mg²⁺"],a:"Al³⁺",why:"13 proton adalah aluminium. Selisih 3 antara proton dan elektron menghasilkan muatan +3.",hint:"Nomor atom 13 adalah aluminium. Proton lebih banyak 3."}
+];
+let index=0,score=0,streak=0,locked=false,answered=0;
+const $=id=>document.getElementById(id);
+function render(){
+ const m=missions[index];locked=false;
+ $("missionTitle").textContent=`Misi ${String(index+1).padStart(2,"0")} — ${["Identifikasi","Identifikasi","Nomor Massa","Muatan Ion","Ion Positif","Konfigurasi Elektron","Ion Negatif","Tantangan Final"][index]}`;
+ $("level").textContent=index<3?"LEVEL 1":index<6?"LEVEL 2":"BOSS LEVEL";
+ $("round").textContent=`${index+1} / ${missions.length}`;$("bar").style.width=`${index/missions.length*100}%`;
+ $("data").textContent=`Nomor atom: ${m.p} • Neutron: ${m.n} • Elektron: ${m.e}`;
+ $("question").textContent=m.q;$("pval").textContent=m.p;$("nval").textContent=m.n;$("eval").textContent=m.e;
+ const delta=m.p-m.e;$("charge").textContent=delta===0?"Netral":delta>0?`+${delta}`:`${delta}`;
+ $("nucleus").innerHTML="";for(let i=0;i<Math.min(m.p,8);i++){let d=document.createElement("i");d.className="particle";$("nucleus").append(d)}
+ for(let i=0;i<Math.min(m.n,8);i++){let d=document.createElement("i");d.className="particle n";$("nucleus").append(d)}
+ $("answers").innerHTML="";[...m.opts].sort(()=>Math.random()-.5).forEach(opt=>{let b=document.createElement("button");b.className="answer";b.textContent=opt;b.onclick=()=>choose(b,opt);$("answers").append(b)});
+ $("feedback").className="feedback";$("feedback").textContent="Pilih jawaban yang paling tepat untuk melanjutkan misi.";
+ $("next").disabled=true;$("hint").disabled=false;
+ $("score").textContent=score;$("streak").textContent=streak+" 🔥";
+}
+function choose(btn,opt){
+ if(locked)return;locked=true;answered++;const m=missions[index];const ok=opt===m.a;
+ document.querySelectorAll(".answer").forEach(b=>{b.disabled=true;if(b.textContent===m.a)b.classList.add("correct")});
+ if(ok){score+=100+streak*20;streak++;$("feedback").className="feedback good";$("feedback").textContent="✓ Tepat! "+m.why}
+ else{streak=0;btn.classList.add("wrong");$("feedback").className="feedback bad";$("feedback").textContent="Belum tepat. Jawaban: "+m.a+". "+m.why}
+ $("score").textContent=score;$("streak").textContent=streak+" 🔥";$("next").disabled=false;$("hint").disabled=true;
+}
+$("hint").onclick=()=>{$("feedback").textContent="Petunjuk: "+missions[index].hint;$("feedback").className="feedback"};
+$("next").onclick=()=>{if(index<missions.length-1){index++;render()}else finish()};
+function finish(){
+ $("gameArea").classList.add("hidden");$("finish").classList.remove("hidden");$("finalScore").textContent=score;
+ let rank=score>=900?"🏆 Master Atom":score>=650?"⚡ Ahli Ion":score>=400?"🔬 Peneliti Muda":"🌱 Penjelajah Atom";
+ $("rank").textContent="Gelar kamu: "+rank;$("summary").textContent=`Kamu menyelesaikan ${missions.length} misi dan menjawab ${answered} tantangan. Terus berlatih untuk memahami struktur atom dan pembentukan ion.`;
+}
+function restart(){index=0;score=0;streak=0;answered=0;$("finish").classList.add("hidden");$("gameArea").classList.remove("hidden");render()}
+render();
+</script>
+</body></html>
